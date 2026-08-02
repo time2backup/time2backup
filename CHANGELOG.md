@@ -1,5 +1,9 @@
 # Changelog
 
+# 1.10.2 (2026-08-02)
+## Changes
+- Update libbash.sh 1.25.0
+
 # 1.10.1 (2026-05-09)
 ## Bugfixes
 - GitHub actions for build archives
