@@ -21,7 +21,7 @@ jobs:
           # get release version without the "v"
           VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
 
-          tar czf /tmp/time2backup_$VERSION.tar.gz .
+          tar czf /tmp/time2backup_$VERSION.tar.gz --exclude='.git*' --exclude=tests --transform "s,^\.,time2backup,S" .
 
       - name: Upload archive to release
         uses: softprops/action-gh-release@v3
