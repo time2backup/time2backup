@@ -431,7 +431,6 @@ get_backup_date() {
 #   -a  get all versions (including same)
 #   -l  get only last version
 #   -n  get non-empty directories
-#   -z  except latest backup
 # Dependencies: $destination
 # Return: dates (YYYY-MM-DD-HHMMSS format)
 # Exit codes:
@@ -441,7 +440,7 @@ get_backup_date() {
 #   3: cannot found backups (no absolute path, deleted parent directory)
 get_backup_history() {
 	# default options
-	local all_versions=false last_version=false not_empty=false not_latest=false
+	local all_versions=false last_version=false not_empty=false
 
 	# get options
 	while [ $# -gt 0 ] ; do
@@ -454,9 +453,6 @@ get_backup_history() {
 				;;
 			-n)
 				not_empty=true
-				;;
-			-z)
-				not_latest=true
 				;;
 			*)
 				break
@@ -506,12 +502,6 @@ get_backup_history() {
 		# if get only non empty directories
 		if $not_empty && [ -d "$gbh_backup_file" ] ; then
 			lb_is_dir_empty "$gbh_backup_file" && continue
-		fi
-
-		# except the latest
-		if $not_latest && $first ; then
-			first=false
-			continue
 		fi
 
 		# if get only last version, print and exit
@@ -2072,9 +2062,8 @@ prepare_backup() {
 		# delete the last backup directory completely
 		clean_empty_backup -i $last_clean_backup
 
-		# search last clean backup for hard links again, without the latest
-		# we just moved
-		last_clean_backup=$(get_backup_history -n -l -z "$src")
+		# search last clean backup for hard links again
+		last_clean_backup=$(get_backup_history -n -l "$src")
 	fi
 
 	return 0
