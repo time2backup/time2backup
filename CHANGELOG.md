@@ -1,5 +1,10 @@
 # Changelog
 
+# 1.10.3 (2026-12-22)
+## Bugfixes
+- Fixed bug when resume backup: latest backup was not found if only one previous backup
+- Update libbash.sh 1.26.1 fixes bad filesystem detection
+
 # 1.10.2 (2026-08-02)
 ## Changes
 - Update libbash.sh 1.25.0
