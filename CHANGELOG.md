@@ -1,5 +1,10 @@
 # Changelog
 
+# 1.10.4 (2026-12-23)
+## Changes
+- Improved GitHub workflows
+- Update libbash.sh 1.26.2
+
 # 1.10.3 (2026-12-22)
 ## Bugfixes
 - Fixed bug when resume backup: latest backup was not found if only one previous backup
