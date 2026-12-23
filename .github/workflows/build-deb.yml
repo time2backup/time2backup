@@ -24,9 +24,12 @@ jobs:
       - name: Set up Debian packaging
         run: |
           APP_NAME=time2backup
+          echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
+
+          INSTALL_DIR=usr/src/$APP_NAME
+
           # get release version without the "v"
           VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
-          INSTALL_DIR=usr/src/$APP_NAME
 
           mkdir -p debian/source
           
@@ -58,7 +61,7 @@ jobs:
           echo 1.0 > debian/source/format
 
           # Changelog
-          dch --create -v "$VERSION" --package time2backup "Release $VERSION"
+          dch --create -v "$VERSION" --package ${APP_NAME} "Release $VERSION"
 
           # Copy files instructions
           cat <<EOF > debian/install
@@ -95,12 +98,13 @@ jobs:
 
       - name: Build the deb package
         run: |
-          # build without signing
-          dpkg-buildpackage -us -uc
+          # build without signing & rename file without version
+          dpkg-buildpackage -us -uc \
+          && mv ../${APP_NAME}*.deb ../${APP_NAME}.deb
 
       - name: Upload .deb to release
         uses: softprops/action-gh-release@v3
         with:
-          files: ../time2backup_*.deb
+          files: ../${{ env.APP_NAME }}.deb
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

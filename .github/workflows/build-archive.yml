@@ -18,14 +18,15 @@ jobs:
 
       - name: Create archive
         run: |
-          # get release version without the "v"
-          VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
+          APP_NAME=time2backup
+          echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
 
-          tar czf /tmp/time2backup_$VERSION.tar.gz --exclude='.git*' --exclude=tests --transform "s,^\.,time2backup,S" .
+          # create archive
+          tar czf /tmp/${APP_NAME}.tar.gz --exclude='.git*' --exclude=tests --transform "s,^\.,${APP_NAME},S" .
 
       - name: Upload archive to release
         uses: softprops/action-gh-release@v3
         with:
-          files: /tmp/time2backup_*.tar.gz
+          files: /tmp/${{ env.APP_NAME }}.tar.gz
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

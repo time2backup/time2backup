@@ -21,18 +21,16 @@ jobs:
           sudo apt-get update -qq && \
           sudo apt-get install -yqq rpm rpm2cpio build-essential
 
-      - name: Set version and app name
-        run: |
-          APP_NAME=time2backup
-          # get release version without the "v"
-          VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
-          INSTALL_DIR=usr/src/$APP_NAME
-
-          echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
-          echo "VERSION=$VERSION" >> $GITHUB_ENV
-
       - name: Set up RPM build structure
         run: |
+          APP_NAME=time2backup
+          echo "APP_NAME=$APP_NAME" >> $GITHUB_ENV
+
+          INSTALL_DIR=usr/src/$APP_NAME
+
+          # get release version without the "v"
+          VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
+
           mkdir -p rpm/{BUILD,RPMS,SOURCES,SPECS,SRPMS,tmp}
           tar -czf rpm/SOURCES/${APP_NAME}-${VERSION}.tar.gz --transform "s/^./${APP_NAME}-${VERSION}/" \
             $(find . -maxdepth 1 -mindepth 1 ! -name ".git*" ! -name "rpm" ! -name "examples" ! -name "tests")
@@ -83,14 +81,15 @@ jobs:
           - Initial RPM release
           EOF
 
-      - name: Build RPM
+      - name: Build RPM & rename rpm without version
         run: |
-          rpmbuild --define "_topdir $PWD/rpm" -ba rpm/SPECS/${APP_NAME}.spec
+          rpmbuild --define "_topdir $PWD/rpm" -ba rpm/SPECS/${APP_NAME}.spec \
+          && mv rpm/RPMS/noarch/${APP_NAME}-*.noarch.rpm rpm/RPMS/noarch/${APP_NAME}.noarch.rpm
 
       - name: Upload RPM to release
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            rpm/RPMS/noarch/${{ env.APP_NAME }}-${{ env.VERSION }}-1.noarch.rpm
+            rpm/RPMS/noarch/${{ env.APP_NAME }}.noarch.rpm
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

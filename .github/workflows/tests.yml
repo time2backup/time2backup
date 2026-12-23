@@ -16,9 +16,11 @@ jobs:
 
     steps:
       - name: Checkout repo with submodules
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           submodules: recursive
+          # needed for submodules
+          fetch-depth: 0
 
       - name: Install bats
         run: |
