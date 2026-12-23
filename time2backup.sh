@@ -5,10 +5,10 @@
 #
 #  Source code: https://github.com/time2backup/time2backup
 #
-#  Version 1.10.4 (2026-12-23)
+#  Version 1.10.5 (2026-12-23)
 #
 
-declare -r version=1.10.4
+declare -r version=1.10.5
 
 
 #

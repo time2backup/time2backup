@@ -1,5 +1,10 @@
 # Changelog
 
+# 1.10.5 (2026-12-23)
+## Changes
+- Fixed GitHub workflow for RPM build
+- Update libbash.sh 1.26.3
+
 # 1.10.4 (2026-12-23)
 ## Changes
 - Improved GitHub workflows
