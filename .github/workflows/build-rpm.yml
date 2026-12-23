@@ -85,12 +85,12 @@ jobs:
       - name: Build RPM & rename rpm without version
         run: |
           rpmbuild --define "_topdir $PWD/rpm" -ba rpm/SPECS/${APP_NAME}.spec \
-          && mv rpm/RPMS/noarch/${APP_NAME}-*.noarch.rpm rpm/RPMS/noarch/${APP_NAME}.noarch.rpm
+          && mv rpm/RPMS/noarch/${APP_NAME}-*.noarch.rpm rpm/RPMS/noarch/${APP_NAME}.rpm
 
       - name: Upload RPM to release
         uses: softprops/action-gh-release@v3
         with:
           files: |
-            rpm/RPMS/noarch/${{ env.APP_NAME }}.noarch.rpm
+            rpm/RPMS/noarch/${{ env.APP_NAME }}.rpm
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
