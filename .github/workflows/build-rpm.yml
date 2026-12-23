@@ -30,6 +30,7 @@ jobs:
 
           # get release version without the "v"
           VERSION="$(echo ${GITHUB_REF##*/} | sed 's/^v//')"
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
 
           mkdir -p rpm/{BUILD,RPMS,SOURCES,SPECS,SRPMS,tmp}
           tar -czf rpm/SOURCES/${APP_NAME}-${VERSION}.tar.gz --transform "s/^./${APP_NAME}-${VERSION}/" \
